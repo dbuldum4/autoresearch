@@ -80,9 +80,9 @@ catalog:
   tailwindcss: 4.3.3
   tldts: 7.4.2
   undici: 8.12.4
-  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vite-plus: 1.4.0
-  ws: 8.22.0
+  vite: npm:@voidzero-dev/vite-plus-core@1.5.1
+  vite-plus: 1.5.1
+  ws: 8.23.3
   yaml: ^2.9.0
   # Markdown pipeline: the server counts find matches with the same parser the
   # web renders with, so both must resolve to one version.
@@ -214,6 +214,25 @@ overrides:
   # zod 3 has a high advisory (GHSA-mrhx-c7xc-m3w5) fixed only in 4.6.6. @vercel/config only
   # builds a z.object of z.string().regex() and calls parse, which zod 4 keeps unchanged.
   "@vercel/config>zod": 4.6.7
+  # Security remediation overrides for vulnerable transitive dependencies.
+  "cross-spawn@7": "^7.1.1"
+  "ws@7": "^7.5.14"
+  "semver@5": "^5.7.3"
+  "semver@6": "^6.3.2"
+  "semver@7": "^7.8.6"
+  "terser@5": "^5.51.3"
+  "node-forge@1": "^1.4.4"
+  "katex@0.16": "^0.18.2"
+  "xml2js@0.4": "^0.6.2"
+  "css-what@6": "^8.1.0"
+  "css-what@7": "^8.1.0"
+  "minimatch@9": "^11.0.8"
+  "minimatch@10": "^11.0.8"
+  "glob@13": "^14.0.6"
+  # node-gyp 13.2.0 natively supports tar@8 (node-gyp 12.x used tar@7 streaming extract).
+  "@electron/rebuild>node-gyp": "^13.2.0"
+  # app-builder-lib@26.16.1 is patched; its tar.extract/tar.create calls are tar@8 compatible.
+  "app-builder-lib>tar": "^8.0.2"
 
 packageExtensions:
   "@clerk/expo@*":
